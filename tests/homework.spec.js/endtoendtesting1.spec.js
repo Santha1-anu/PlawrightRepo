@@ -1,0 +1,30 @@
+
+import{test,expect}from '@playwright/test'
+test('End to End Testing',async({page})=>
+{
+    await page.goto('https://groceryapp.uniqassosiates.com/admin/login')
+    const username=page.locator("//input[@name='username']")
+    await username.fill('admin')
+    const password=page.locator("//input[@name='password']")
+    await password.fill('admin')
+    const login=page.locator("//button[@class='btn btn-dark btn-block']")
+    await login.click()
+    const moreInfo=page.locator("(//a[@href='https://groceryapp.uniqassosiates.com/admin/list-contact'])[2]")
+    await moreInfo.click()
+    const action=page.locator("//i[@class='fas fa-edit']")
+    await action.click()
+    const phone=page.locator('#phone')
+    await phone.fill('9056784578')
+    const email=page.locator('#email')
+    await email.fill('anu@gmail.com')
+    const address=page.locator("//textarea[@name='address']")
+    await address.fill('Bhavana,ARA 12')
+    const deltime=page.locator("//textarea[@name='del_time']")
+    await deltime.fill('9 am')
+    const dellimit=page.locator('#del_limit')
+    await dellimit.fill('10')
+    const update=page.locator("//button[@name='Update']")
+    await update.click()
+    await expect(page.getByText(' Contact Updated Successfully ')).toBeVisible()
+}
+)

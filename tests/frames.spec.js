@@ -1,0 +1,9 @@
+import{ test,expect}from '@playwright/test'
+test('Frames',async({page})=>
+{
+    await page.goto("https://demoqa.com/frames")
+
+    const sampleFrame=page.frameLocator("#frame1")
+    console.log(await sampleFrame.locator("#sampleHeading").textContent())//textContent to get text
+}
+)
